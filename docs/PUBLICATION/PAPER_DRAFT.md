@@ -175,10 +175,15 @@ with the *eval's exact* question template, exact 50/50, cross-receipt false draw
 
 Internal bars essentially preserved: flip 0.373 (v4: 0.387), blank 0.505, unseen
 AUC 0.379 (v4: 0.394 — within noise), test 0.794. Disclosed caveat: internal
-synthetic-benchmark ECE 0.1106 (TS fitted on the synthetic val split) — an
-ECE-optimal temperature refit is in flight and its result will be attached either
-way. The causal chain is complete: **balance fixed the prior (v4), real scans fixed
-the domain (v5-A), and neither alone sufficed.**
+synthetic-benchmark ECE 0.1106 (six-bar context, TS fitted on the synthetic val
+split). The ECE-optimal temperature refit was completed on 2026-11-28
+(artifacts/ts_polish_v5a.json): per-primitive, temperature scaling fixes choice
+(0.115 → 0.074) and score (0.050 → 0.004) but cannot fix noul — the yes/no
+primitive that dominates the row count stays ≥ 0.17 at its ECE-optimal
+temperature — so no overall configuration resolves the caveat, and the refit is
+reported as a measured negative with the structural finding named. The causal
+chain is complete: **balance fixed the prior (v4), real scans fixed the domain
+(v5-A), and neither alone sufficed.**
 
 ## 9. Methodology (the transferable part)
 

@@ -75,6 +75,7 @@ artifacts/sroie_table.json (rows sha256_16 373d16ee6fab6c2d, seed 2026).
 |---|---|---|---|
 | 2026-11-25 | g2-row-sft (v2) | 4/5 PASS (flip 0.346, ECE 0.036, jitter 0.0055; val acc 0.894) — CHAMPION | artifacts/gate2_row_table.json |
 | 2026-11-26 | g2-row-sft-v3 (K5) | DEAD: flip 0.261 FAIL, g2_4 0.278 | artifacts/gate2_row_table_v3.json |
+| 2026-11-28 | g2-row-sft-v5a (ts_polish) | NO-GAIN per frozen band: overall 0.1339 ≥ 0.1106; noul structural (≥0.17 under ANY T); choice fixed 0.074, score fixed 0.0036 — negative published in paper + card | artifacts/ts_polish_v5a.json |
 
 ---
 

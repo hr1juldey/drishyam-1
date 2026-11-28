@@ -1,0 +1,30 @@
+{
+  "noul": {
+    "T_nll": 5.5,
+    "T_ece": 4.5,
+    "test_ece_raw": 0.1929,
+    "test_ece_T_nll": 0.1922,
+    "test_ece_T_ece": 0.1729,
+    "n_val": 6397,
+    "n_test": 9566
+  },
+  "choice": {
+    "T_nll": 3.5,
+    "T_ece": 3.25,
+    "test_ece_raw": 0.1147,
+    "test_ece_T_nll": 0.0784,
+    "test_ece_T_ece": 0.0737,
+    "n_val": 3570,
+    "n_test": 5358
+  },
+  "score": {
+    "T_nll": 1.25,
+    "T_ece": 1.0,
+    "test_ece_raw": 0.0502,
+    "test_ece_T_nll": 0.0036,
+    "test_ece_T_ece": 0.0502,
+    "n_val": 400,
+    "n_test": 600
+  },
+  "overall_test_ece_T_ece": 0.1339
+}

@@ -103,11 +103,15 @@ receipts) — never the test pool. Per-field AUC company **0.9998**.
 | jitter flip | 0.0116 | < 0.05 | PASS |
 
 The internal ECE miss is a calibration-domain artifact (TS fitted on synthetic val).
-An ECE-optimal temperature refit was attempted twice (GPU ~14 min in, CPU ~1h45m in);
-both runs were killed externally before writing results, so the refit remains
-**deferred, not done** — ECE 0.1106 stands as the measured number. The refit script
-is committed (`drishyam.ts_polish`) and can be run any time (~15 min on GPU). The
-SROIE side is already calibrated (ECE 0.020).
+The ECE-optimal temperature refit was **completed on 2026-11-28** (CPU;
+`artifacts/ts_polish_v5a.json`): per-primitive it fixes choice (0.115 → 0.074 at
+T=3.25) and score (0.050 → 0.004 at T=1.25), but noul — the yes/no primitive that
+dominates the row count — stays ≥ 0.17 at its ECE-optimal temperature (0.193 raw),
+and no overall configuration resolves the caveat in its own context (the polish's
+larger-val-carve context reports 0.134 weighted; the six-bar's 0.1106 stands in
+its own; both recorded). Verdict: temperature scaling cannot fix the noul
+primitive — the residual is structural and published as an open problem. The
+SROIE deployment side is already calibrated (ECE 0.020).
 
 ## Also measured (context, honest)
 
@@ -119,7 +123,9 @@ SROIE side is already calibrated (ECE 0.020).
 ## Limitations
 
 - **Calibration domain split:** internal-synthetic ECE 0.1106 (caveat above) vs
-  SROIE 0.0203 — temperatures are deployment-domain-specific.
+  SROIE 0.0203 — temperatures are deployment-domain-specific. The internal noul
+  head stays miscalibrated (≥ 0.17 ECE) under ANY temperature — measured
+  2026-11-28, structural, open problem.
 - **Unseen document families:** leave-one-family-out AUC still fails its 0.75 bar
   (0.379); salary-family transfer remains unsolved.
 - **No abstention/Unknown head option.**
