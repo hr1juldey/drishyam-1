@@ -75,3 +75,17 @@ artifacts/sroie_table.json (rows sha256_16 373d16ee6fab6c2d, seed 2026).
 |---|---|---|---|
 | 2026-11-25 | g2-row-sft (v2) | 4/5 PASS (flip 0.346, ECE 0.036, jitter 0.0055; val acc 0.894) — CHAMPION | artifacts/gate2_row_table.json |
 | 2026-11-26 | g2-row-sft-v3 (K5) | DEAD: flip 0.261 FAIL, g2_4 0.278 | artifacts/gate2_row_table_v3.json |
+
+---
+
+## CORD v2 — second-domain zero-shot (2026-11-28, commit 999849b, mlflow 288d17d1)
+
+| benchmark | our score | protocol | anchors |
+|---|---|---|---|
+| CORD v2 official test, claim verification (100 receipts, 440 rows, digest `71459e885db3c88e`) | **acc 94.55 / AUC 0.9801 / ECE 0.0168** — **ZERO CORD training** (v5a stock) | per receipt × {total, first-menu price, subtotal} × {TRUE gold, FALSE cross-receipt seed-2026}, SROIE-identical template | no claim-verification ladder exists for CORD; nearest published anchors are extraction F1s (Donut-base CORD ≈ 0.937 field-F1 — different task, listed for scale only). vs our SROIE in-domain 95.89: −1.3 pts cross-country |
+
+Verdict: **ALIVE** (pre-registered bar AUC > 0.55 passed at 0.98). The verification head
+transfers to Indonesian receipts, new layouts and currency formats, zero-shot, with ECE
+0.017 — better calibrated than its own internal benchmark. Second pillar of the
+domain-adaptation paper claim: real-domain rows unlock a domain AND the result generalizes.
+Fine-tune (v5a recipe, ~6 min GPU) queued for the next user-granted window.
