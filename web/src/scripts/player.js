@@ -27,7 +27,7 @@ const LABELS=['LOOK','CACHE','ASK','SCORE','CALIBRATE','VERDICT'];
 /* ============================ DOM ============================ */
 const wrap=$('player'),stage=$('stage'),stagebox=$('stagebox'),dimEl=$('dim'),narr=$('narr'),canvas=$('gl'),scrub=$('scrub'),fallback=$('fallback');
 const nWrap=$('nbodyWrap'),nKick=$('nKick'),nClaim=$('nClaim'),nBody=$('nBody'),nFoot=$('nFoot'),countEl=$('count');
-const prevB=$('prev'),nextB=$('next'),playB=$('play'),hit=$('hit'),fill=$('fill');
+const prevB=$('prev'),nextB=$('next'),playB=$('play'),hit=$('hit'),fill=$('fill'),thumb=$('thumb'),pread=$('pread');
 
 let L={w:0,h:0,left:0,cw:0,ch:0};
 let scene3d=null;
@@ -133,6 +133,16 @@ hit.addEventListener('pointermove',e=>{if(!drag)return;cancelTween();scrollTo(0,
 const endDrag=()=>{drag=false};
 hit.addEventListener('pointerup',endDrag);hit.addEventListener('pointercancel',endDrag);
 
+/* keyboard on the slider itself (focus the track, then arrows step) */
+hit.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=baseIdx();
+  if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();stopPlay();if(k<5)goto(k+1)}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();stopPlay();if(k>0)goto(k-1)}
+  else if(e.key==='Home'){e.preventDefault();stopPlay();goto(0)}
+  else if(e.key==='End'){e.preventDefault();stopPlay();goto(5)}
+});
+
 /* keyboard */
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -199,9 +209,15 @@ function frame(now){
 
   setChapter(clamp(Math.floor(Ps+.35),0,5));
   fill.style.transform='scaleX('+(Ps/5).toFixed(4)+')';
+  thumb.style.left=((Ps/5)*100).toFixed(2)+'%';
+  pread.textContent='P '+Ps.toFixed(2)+' / 5.00';
   if(Math.abs(Ps-lastAria)>.02){hit.setAttribute('aria-valuenow',Ps.toFixed(2));lastAria=Ps}
   if(scene3d)scene3d.update(Ps,time,rm);
 }
+
+/* deterministic hook: drive N fixed-dt frames without rAF — for throttled
+   environments and automated verification. Invisible in real use. */
+window.__step=(n,dt)=>{dt=dt||(1/60);for(let i=0;i<n;i++)frame(last+(i+1)*dt);last+=n*(dt)};
 requestAnimationFrame(frame);
 
 /* ============================ three.js scene ============================ */

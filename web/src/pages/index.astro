@@ -69,12 +69,14 @@ import '../styles/site.css';
         </article>
         <div class="scrub" id="scrub">
           <div class="tcol">
-            <div class="hit" id="hit" role="slider" aria-label="Story progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+            <div class="hit" id="hit" role="slider" tabindex="0" aria-label="Story progress — arrow keys step, Home and End jump" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
               <div class="track"><div class="fill" id="fill"></div></div>
+              <div class="thumb" id="thumb"></div>
               <div id="ticks"></div>
             </div>
             <div class="labels" id="labels"></div>
           </div>
+          <span class="pread" id="pread">P 0.00 / 5.00</span>
           <button class="play" id="play" type="button" aria-label="Play walkthrough"></button>
         </div>
       </div>
