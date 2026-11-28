@@ -1,5 +1,5 @@
 ---
-// Drishyam — /story: the training saga, from the record only.
+// Drishyam — /story: the training saga, from the record only. Every chapter carries a figure.
 import '../styles/site.css';
 ---
 <!doctype html>
@@ -28,43 +28,221 @@ import '../styles/site.css';
   </div>
 </nav>
 
-<header class="pagehead grain">
-  <p class="kick">The training saga</p>
-  <h1>From coin flip to calibrated instrument — <em>every failure kept on the record.</em></h1>
-  <p class="sub">Three versions, one honest ledger. Nothing here is a highlight reel: the runs that scored at chance and the “cure” that taught the model to lie are published next to the champion, with the same measurement discipline.</p>
-</header>
+<div class="pagehead-grid grain">
+  <header class="pagehead">
+    <p class="kick">The training saga</p>
+    <h1>From coin flip to calibrated instrument — <em>every failure kept on the record.</em></h1>
+    <p class="sub">Three versions, one honest ledger. The runs that scored at chance and the “cure” that taught the model to lie are published next to the champion, with the same measurement discipline.</p>
+  </header>
+  <figure class="sag-fig fig-in">
+    <svg viewBox="0 0 520 300" role="img" aria-label="Pipeline diagram: receipt is read once, cached as vectors, then many verdicts come out">
+      <rect x="14" y="52" width="120" height="170" rx="8" fill="#f7f4ea" stroke="#e4dfcd" stroke-width="1.5"/>
+      <line x1="26" y1="80" x2="122" y2="80" stroke="#141413" stroke-width="3" class="drish-draw"/>
+      <line x1="26" y1="100" x2="112" y2="100" stroke="#87867f" stroke-width="2"/>
+      <line x1="26" y1="116" x2="118" y2="116" stroke="#87867f" stroke-width="2"/>
+      <line x1="26" y1="140" x2="116" y2="140" stroke="#b9b3a0" stroke-width="2"/>
+      <line x1="26" y1="172" x2="122" y2="172" stroke="#141413" stroke-width="3"/>
+      <text x="74" y="248" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" fill="#5e5d59" text-anchor="middle">RECEIPT</text>
+      <path d="M 150 136 L 186 136" stroke="#87867f" stroke-width="1.5" class="drish-draw"/>
+      <path d="M 186 136 l -7 -4 v 8 z" fill="#87867f"/>
+      <g fill="#7c5cd6">
+        <rect x="204" y="84" width="26" height="26" rx="3" opacity=".85"/>
+        <rect x="234" y="84" width="26" height="26" rx="3" opacity=".55"/>
+        <rect x="204" y="114" width="26" height="26" rx="3" opacity=".65"/>
+        <rect x="234" y="114" width="26" height="26" rx="3" opacity=".9"/>
+        <rect x="204" y="144" width="26" height="26" rx="3" opacity=".45"/>
+        <rect x="234" y="144" width="26" height="26" rx="3" opacity=".75"/>
+        <rect x="204" y="174" width="26" height="26" rx="3" opacity=".8"/>
+        <rect x="234" y="174" width="26" height="26" rx="3" opacity=".5"/>
+      </g>
+      <text x="248" y="248" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" fill="#5e5d59" text-anchor="middle">256 VECTORS</text>
+      <path d="M 284 136 L 320 136" stroke="#87867f" stroke-width="1.5" class="drish-draw"/>
+      <path d="M 320 136 l -7 -4 v 8 z" fill="#87867f"/>
+      <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">
+        <rect x="342" y="76" width="118" height="36" rx="9" fill="none" stroke="#3f7d4e" stroke-width="1.5"/>
+        <text x="356" y="99" fill="#3f7d4e">TRUE  ✓</text>
+        <rect x="342" y="120" width="118" height="36" rx="9" fill="none" stroke="#b53333" stroke-width="1.5"/>
+        <text x="356" y="143" fill="#b53333">FALSE ✗</text>
+        <rect x="342" y="164" width="118" height="36" rx="9" fill="none" stroke="#3f7d4e" stroke-width="1.5"/>
+        <text x="356" y="187" fill="#3f7d4e">TRUE  ✓</text>
+        <text x="401" y="248" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" fill="#5e5d59" text-anchor="middle" font-weight="400">VERDICTS + p</text>
+      </g>
+    </svg>
+    <figcaption>the whole model in one line · look once → cache → decide many</figcaption>
+  </figure>
+</div>
 
 <section class="saga grain">
   <div class="saga-in">
 
     <article class="sag">
-      <p class="kick">01</p>
-      <h3>The exam was broken</h3>
-      <p>The first working model, <b>v2</b>, scored <b>51.25%</b> — a coin flip on a true/false exam. Before touching the learner again, the exam itself was audited: the way receipts were being turned into verifiable claims was producing questions a model could not be expected to answer honestly. A chance-level score is not always a weak model; sometimes it is a broken test — and this time it was both. The failed run stays in the ledger.</p>
+      <div class="sag-grid">
+        <div class="sag-text">
+          <p class="kick">01</p>
+          <h3>The exam was broken</h3>
+          <p>The first working model, <b>v2</b>, scored <b>51.25%</b> — a coin flip on a true/false exam. Before touching the learner again, the exam itself was audited: the way receipts were being turned into verifiable claims was producing questions a model could not be expected to answer honestly. A chance-level score is not always a weak model; sometimes it is a broken test — and this time it was both. The failed run stays in the ledger.</p>
+        </div>
+        <figure class="sag-fig fig-in">
+          <svg viewBox="0 0 520 320" role="img" aria-label="Coin-flip meter: accuracy needle at 51.25 percent, essentially the 50 percent coin-flip line">
+            <text x="26" y="42" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5e5d59">V2 ACCURACY — TRUE/FALSE EXAM</text>
+            <rect x="26" y="70" width="468" height="56" rx="10" fill="#f7f4ea" stroke="#e4dfcd" stroke-width="1.5"/>
+            <rect x="260" y="70" width="2" height="56" fill="#b9b3a0"/>
+            <text x="252" y="146" font-family="JetBrains Mono, monospace" font-size="11" fill="#87867f" text-anchor="end">T</text>
+            <text x="268" y="146" font-family="JetBrains Mono, monospace" font-size="11" fill="#87867f">F</text>
+            <path d="M 266 52 L 266 148" stroke="#7c5cd6" stroke-width="3" class="drish-draw"/>
+            <circle cx="266" cy="98" r="7" fill="#7c5cd6"/>
+            <text x="266" y="190" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700" fill="#141413" text-anchor="middle">51.25%</text>
+            <text x="266" y="214" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5e5d59" text-anchor="middle">A COIN FLIP — THE NEEDLE SITS ON 50</text>
+            <rect x="26" y="240" width="210" height="52" rx="9" fill="none" stroke="#b53333" stroke-width="1.5"/>
+            <text x="42" y="262" font-family="JetBrains Mono, monospace" font-size="12" fill="#b53333">claims were unanswerable</text>
+            <text x="42" y="280" font-family="JetBrains Mono, monospace" font-size="11" fill="#5e5d59">the exam failed before the model did</text>
+            <rect x="252" y="240" width="242" height="52" rx="9" fill="none" stroke="#3f7d4e" stroke-width="1.5"/>
+            <text x="268" y="262" font-family="JetBrains Mono, monospace" font-size="12" fill="#3f7d4e">fix the exam, then the learner</text>
+            <text x="268" y="280" font-family="JetBrains Mono, monospace" font-size="11" fill="#5e5d59">audit-first became the standing rule</text>
+          </svg>
+          <figcaption>fig. s1 · chance-level score = audit the test first</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="sag">
-      <p class="kick">02</p>
-      <h3>Balance taught it to lie</h3>
-      <p>The class-balancing “cure” produced <b>v4</b> at <b>49.91%</b> — worse than the coin flip, and more instructive. Balanced training had taught the model to answer <b>“No”</b> to almost everything. On a skewed set that looks like a sensible prior; measured properly it is miscalibration wearing an honest face. Reliability diagrams and expected calibration error exposed what accuracy alone would have hidden: <b>ECE 0.3159</b>, the worst of the three runs.</p>
+      <div class="sag-grid">
+        <div class="sag-text">
+          <p class="kick">02</p>
+          <h3>Balance taught it to lie</h3>
+          <p>The class-balancing “cure” produced <b>v4</b> at <b>49.91%</b> — worse than the coin flip, and more instructive. Balanced training had taught the model to answer <b>“No”</b> to almost everything. On a skewed set that looks like a sensible prior; measured properly it is miscalibration wearing an honest face. Reliability diagrams and expected calibration error exposed what accuracy alone would have hidden: <b>ECE 0.3159</b>, the worst of the three runs.</p>
+        </div>
+        <figure class="sag-fig fig-in">
+          <svg viewBox="0 0 520 320" role="img" aria-label="Reliability sketch: the model curve hugs the floor because it answers No to everything; ideal is the dashed diagonal; ECE 0.3159 badge">
+            <text x="26" y="40" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5e5d59">RELIABILITY — V4</text>
+            <line x1="60" y1="60" x2="60" y2="220" stroke="#87867f" stroke-width="1.5" class="drish-draw"/>
+            <line x1="60" y1="220" x2="470" y2="220" stroke="#87867f" stroke-width="1.5" class="drish-draw"/>
+            <line x1="60" y1="220" x2="470" y2="60" stroke="#b9b3a0" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <text x="452" y="52" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#87867f" text-anchor="end">ideal — calibrated</text>
+            <path d="M 60 218 C 140 214 260 210 460 206" stroke="#b53333" stroke-width="2.5" fill="none" class="drish-draw"/>
+            <text x="300" y="196" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#b53333">the model — flat on the floor, saying “No”</text>
+            <text x="60" y="242" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#87867f">conf 0</text>
+            <text x="452" y="242" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#87867f">conf 1</text>
+            <text x="34" y="146" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#87867f" transform="rotate(-90 34 146)">accuracy</text>
+            <rect x="330" y="262" width="164" height="40" rx="9" fill="none" stroke="#b53333" stroke-width="1.5"/>
+            <text x="412" y="287" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#b53333" text-anchor="middle">ECE 0.3159</text>
+            <text x="26" y="290" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#5e5d59">worst calibration of the three runs</text>
+          </svg>
+          <figcaption>fig. s2 · accuracy hid the lie — calibration exposed it</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="sag">
-      <p class="kick">03</p>
-      <h3>Six minutes of real paper</h3>
-      <p><b>v5-A</b> was trained on <b>3,150 real receipt rows</b> for <b>six minutes on one RTX 3060</b> — a 270M-parameter model, no bigger hardware, no tricks hidden in the pipeline. Measured on <b>2,166 claims over the official SROIE test pool</b> (361 public receipts, 3 fields each, true and false variants): accuracy <b>95.89%</b>, <b>AUC 0.9878</b>, <b>ECE 0.0203</b> on a 15-bin reliability curve. Reading many questions per receipt is <b>3.81× faster</b> than re-encoding, because the model looks once and caches 256 vectors. Ask the same question twice in different words and the answers agree exactly — cross-question delta <b>0.0000</b>.</p>
+      <div class="sag-grid">
+        <div class="sag-text">
+          <p class="kick">03</p>
+          <h3>Six minutes of real paper</h3>
+          <p><b>v5-A</b> was trained on <b>3,150 real receipt rows</b> for <b>six minutes on one RTX 3060</b> — a 270M-parameter model, no bigger hardware, no tricks hidden in the pipeline. Measured on <b>2,166 claims over the official SROIE test pool</b> (361 public receipts, 3 fields each, true and false variants): accuracy <b>95.89%</b>, <b>AUC 0.9878</b>, <b>ECE 0.0203</b> on a 15-bin reliability curve. Reading many questions per receipt is <b>3.81× faster</b> than re-encoding, because the model looks once and caches 256 vectors. Ask the same question twice in different words and the answers agree exactly — cross-question delta <b>0.0000</b>.</p>
+        </div>
+        <figure class="sag-fig fig-in">
+          <svg viewBox="0 0 520 320" role="img" aria-label="Champion card: stopwatch showing six minutes, pipeline chips, and the measured numbers 95.89 percent, AUC 0.9878, ECE 0.0203">
+            <text x="26" y="40" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5e5d59">V5-A — THE CHAMPION</text>
+            <circle cx="80" cy="106" r="36" fill="none" stroke="#e4dfcd" stroke-width="7"/>
+            <path d="M 80 106 L 80 76 A 30 30 0 1 1 62 130" fill="none" stroke="#3f7d4e" stroke-width="7" stroke-linecap="round" class="drish-draw"/>
+            <text x="80" y="168" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#141413" text-anchor="middle">6 MIN</text>
+            <text x="80" y="186" font-family="JetBrains Mono, monospace" font-size="10" fill="#5e5d59" text-anchor="middle">1 × RTX 3060</text>
+            <g font-family="JetBrains Mono, monospace" font-size="11">
+              <rect x="150" y="76" width="140" height="30" rx="8" fill="#f7f4ea" stroke="#e4dfcd" stroke-width="1.5"/>
+              <text x="164" y="96" fill="#5e5d59">3,150 rows · Gemma 270M</text>
+              <rect x="150" y="116" width="140" height="30" rx="8" fill="#f7f4ea" stroke="#e4dfcd" stroke-width="1.5"/>
+              <text x="164" y="136" fill="#5e5d59">cache 3.81× · Δ 0.0000</text>
+              <rect x="150" y="156" width="140" height="30" rx="8" fill="#f7f4ea" stroke="#e4dfcd" stroke-width="1.5"/>
+              <text x="164" y="176" fill="#5e5d59">2,166 exam claims</text>
+            </g>
+            <rect x="314" y="76" width="180" height="110" rx="12" fill="none" stroke="#3f7d4e" stroke-width="2"/>
+            <text x="404" y="106" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#3f7d4e" text-anchor="middle">95.89%</text>
+            <text x="404" y="126" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5e5d59" text-anchor="middle">OFFICIAL 400-RECEIPT POOL</text>
+            <text x="404" y="152" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#141413" text-anchor="middle">AUC 0.9878 · ECE 0.0203</text>
+            <text x="404" y="170" font-family="JetBrains Mono, monospace" font-size="10" fill="#87867f" text-anchor="middle">15-bin reliability</text>
+            <rect x="26" y="216" width="468" height="56" rx="10" fill="#f7f4ea" stroke="#e4dfcd" stroke-width="1.5"/>
+            <rect x="26" y="216" width="449" height="56" rx="10" fill="#7c5cd6" opacity=".18"/>
+            <path d="M 26 216 h 449" stroke="#7c5cd6" stroke-width="3" class="drish-draw"/>
+            <text x="40" y="250" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">95.89 / 100 claims right — and calibrated about the other 4</text>
+          </svg>
+          <figcaption>fig. s3 · small model, real paper, measured numbers</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="sag">
-      <p class="kick">04</p>
-      <h3>What it still cannot do</h3>
-      <p>Published with the good news, not buried under it. On <b>JevBench text</b> the model scores <b>39.8</b> — <b>last of 9</b> systems on that board; no cross-board victory is claimed anywhere on this site. The gap to <b>unseen receipt families</b> is real and still open. And the internal calibration exercise measured <b>ECE 0.1106</b> before the per-head temperature refit — the refit was attempted and then deliberately deferred, so that number stands as the honest internal reading until the refit is done properly.</p>
+      <div class="sag-grid">
+        <div class="sag-text">
+          <p class="kick">04</p>
+          <h3>What it still cannot do</h3>
+          <p>Published with the good news, not buried under it. On <b>JevBench text</b> the model scores <b>39.8</b> — <b>last of 9</b> systems on that board; no cross-board victory is claimed anywhere on this site. The gap to <b>unseen receipt families</b> is real and still open. And the internal calibration exercise measured <b>ECE 0.1106</b> before the per-head temperature refit — the refit was attempted and then deliberately deferred, so that number stands as the honest internal reading until the refit is done properly.</p>
+        </div>
+        <figure class="sag-fig fig-in">
+          <svg viewBox="0 0 520 320" role="img" aria-label="Honest ladder: nine bars on the JevBench text board with ours highlighted last at 39.8, plus open-gap markers">
+            <text x="26" y="40" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5e5d59">JEVBENCH TEXT — 9 SYSTEMS, OURS LAST</text>
+            <g fill="#e8e6dc">
+              <rect x="26"  y="70"  width="150" height="14" rx="3"/>
+              <rect x="26"  y="94"  width="168" height="14" rx="3"/>
+              <rect x="26"  y="118" width="182" height="14" rx="3"/>
+              <rect x="26"  y="142" width="205" height="14" rx="3"/>
+              <rect x="26"  y="166" width="226" height="14" rx="3"/>
+              <rect x="26"  y="190" width="248" height="14" rx="3"/>
+              <rect x="26"  y="214" width="271" height="14" rx="3"/>
+              <rect x="26"  y="238" width="294" height="14" rx="3"/>
+            </g>
+            <rect x="24"  y="262" width="222" height="14" rx="3" fill="none" stroke="#b53333" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="256" y="274" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#b53333">39.8 · LAST OF 9</text>
+            <text x="26" y="58" font-family="JetBrains Mono, monospace" font-size="10" fill="#87867f">best ↙ … ↘ ours (drishyam v5-A, text head)</text>
+            <rect x="356" y="70" width="138" height="52" rx="9" fill="none" stroke="#87867f" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="425" y="92" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#5e5d59" text-anchor="middle">UNSEEN FAMILIES</text>
+            <text x="425" y="110" font-family="JetBrains Mono, monospace" font-size="11" fill="#b53333" text-anchor="middle">GAP OPEN</text>
+            <rect x="356" y="134" width="138" height="52" rx="9" fill="none" stroke="#87867f" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="425" y="156" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#5e5d59" text-anchor="middle">TEMP REFIT</text>
+            <text x="425" y="174" font-family="JetBrains Mono, monospace" font-size="11" fill="#5e5d59" text-anchor="middle">deferred · ECE 0.1106</text>
+            <rect x="356" y="186" width="138" height="52" rx="9" fill="none" stroke="#87867f" stroke-width="1.5"/>
+            <text x="425" y="208" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#5e5d59" text-anchor="middle">CROSS-BOARD</text>
+            <text x="425" y="226" font-family="JetBrains Mono, monospace" font-size="11" fill="#5e5d59" text-anchor="middle">no victory claims</text>
+            <rect x="26" y="292" width="468" height="2" fill="#e8e6dc"/>
+          </svg>
+          <figcaption>fig. s4 · the losses are part of the ledger, not a changelog</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="sag">
-      <p class="kick">05</p>
-      <h3>The exam we publish</h3>
-      <p>The benchmark is <b>rows, not images</b>: protocol v1 fixes <b>361 public SROIE receipts × 3 fields × {true, false} = 2,166 rows</b>, seed <b>2026</b>, rows digest <b>373d16ee6fab6c2d</b> — anyone can re-run the exact exam. Each row carries the receipt text, the claim, the expected verdict, and the model’s probability, so calibration can be recomputed, not trusted. The dataset, the scorer, and the per-version predictions are public.</p>
+      <div class="sag-grid">
+        <div class="sag-text">
+          <p class="kick">05</p>
+          <h3>The exam we publish</h3>
+          <p>The benchmark is <b>rows, not images</b>: protocol v1 fixes <b>361 public SROIE receipts × 3 fields × {true, false} = 2,166 rows</b>, seed <b>2026</b>, rows digest <b>373d16ee6fab6c2d</b> — anyone can re-run the exact exam. Each row carries the receipt text, the claim, the expected verdict, and the model’s probability, so calibration can be recomputed, not trusted. The dataset, the scorer, and the per-version predictions are public.</p>
+        </div>
+        <figure class="sag-fig fig-in">
+          <svg viewBox="0 0 520 320" role="img" aria-label="Row grid: a dense grid of ticks representing the 2,166 published exam rows, stamped rows not images, with digest and seed">
+            <text x="26" y="40" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5e5d59">PROTOCOL V1 — THE PUBLISHED EXAM</text>
+            <g stroke="#7c5cd6" stroke-width="2" stroke-linecap="round" opacity=".8">
+              <path d="M 30 66 h 4 M 50 66 h 4 M 70 66 h 4 M 90 66 h 4 M 110 66 h 4 M 130 66 h 4 M 150 66 h 4 M 170 66 h 4 M 190 66 h 4 M 210 66 h 4 M 230 66 h 4 M 250 66 h 4 M 270 66 h 4 M 290 66 h 4 M 310 66 h 4 M 330 66 h 4 M 350 66 h 4 M 370 66 h 4
+                M 30 86 h 4 M 50 86 h 4 M 70 86 h 4 M 90 86 h 4 M 110 86 h 4 M 130 86 h 4 M 150 86 h 4 M 170 86 h 4 M 190 86 h 4 M 210 86 h 4 M 230 86 h 4 M 250 86 h 4 M 270 86 h 4 M 290 86 h 4 M 310 86 h 4 M 330 86 h 4 M 350 86 h 4 M 370 86 h 4
+                M 30 106 h 4 M 50 106 h 4 M 70 106 h 4 M 90 106 h 4 M 110 106 h 4 M 130 106 h 4 M 150 106 h 4 M 170 106 h 4 M 190 106 h 4 M 210 106 h 4 M 230 106 h 4 M 250 106 h 4 M 270 106 h 4 M 290 106 h 4 M 310 106 h 4 M 330 106 h 4 M 350 106 h 4 M 370 106 h 4
+                M 30 126 h 4 M 50 126 h 4 M 70 126 h 4 M 90 126 h 4 M 110 126 h 4 M 130 126 h 4 M 150 126 h 4 M 170 126 h 4 M 190 126 h 4 M 210 126 h 4 M 230 126 h 4 M 250 126 h 4 M 270 126 h 4 M 290 126 h 4 M 310 126 h 4 M 330 126 h 4 M 350 126 h 4 M 370 126 h 4
+                M 30 146 h 4 M 50 146 h 4 M 70 146 h 4 M 90 146 h 4 M 110 146 h 4 M 130 146 h 4 M 150 146 h 4 M 170 146 h 4 M 190 146 h 4 M 210 146 h 4 M 230 146 h 4 M 250 146 h 4 M 270 146 h 4 M 290 146 h 4 M 310 146 h 4 M 330 146 h 4 M 350 146 h 4 M 370 146 h 4
+                M 30 166 h 4 M 50 166 h 4 M 70 166 h 4 M 90 166 h 4 M 110 166 h 4 M 130 166 h 4 M 150 166 h 4 M 170 166 h 4 M 190 166 h 4 M 210 166 h 4 M 230 166 h 4 M 250 166 h 4 M 270 166 h 4 M 290 166 h 4 M 310 166 h 4 M 330 166 h 4 M 350 166 h 4 M 370 166 h 4
+                M 30 186 h 4 M 50 186 h 4 M 70 186 h 4 M 90 186 h 4 M 110 186 h 4 M 130 186 h 4 M 150 186 h 4 M 170 186 h 4 M 190 186 h 4 M 210 186 h 4 M 230 186 h 4 M 250 186 h 4 M 270 186 h 4 M 290 186 h 4 M 310 186 h 4 M 330 186 h 4 M 350 186 h 4 M 370 186 h 4
+                M 30 206 h 4 M 50 206 h 4 M 70 206 h 4 M 90 206 h 4 M 110 206 h 4 M 130 206 h 4 M 150 206 h 4 M 170 206 h 4 M 190 206 h 4 M 210 206 h 4 M 230 206 h 4 M 250 206 h 4 M 270 206 h 4 M 290 206 h 4 M 310 206 h 4 M 330 206 h 4 M 350 206 h 4 M 370 206 h 4"/>
+            </g>
+            <text x="392" y="142" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700" fill="#141413">2,166</text>
+            <text x="392" y="162" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" fill="#5e5d59">ROWS · 361 RECEIPTS</text>
+            <text x="392" y="178" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" fill="#5e5d59">3 FIELDS × TRUE/FALSE</text>
+            <g transform="rotate(-6 154 263)">
+              <rect x="46" y="244" width="216" height="38" rx="6" fill="none" stroke="#3f7d4e" stroke-width="2"/>
+              <text x="154" y="269" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#3f7d4e" text-anchor="middle" letter-spacing="2">ROWS, NOT IMAGES</text>
+            </g>
+            <text x="392" y="250" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#87867f">seed 2026 · digest</text>
+            <text x="392" y="266" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#87867f">373d16ee6fab6c2d</text>
+            <text x="392" y="282" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5e5d59">re-runnable by anyone</text>
+          </svg>
+          <figcaption>fig. s5 · dataset + scorer + predictions, all public</figcaption>
+        </figure>
+      </div>
       <ul class="score">
         <li><span class="sv">v2</span><span class="sd">first working model · broken exam</span><span class="sn">51.25%</span><span class="sm">AUC 0.5156</span><span class="sm">ECE 0.252</span></li>
         <li><span class="sv">v4</span><span class="sd">balance “cure” · always “No”</span><span class="sn">49.91%</span><span class="sm">AUC 0.5166</span><span class="sm">ECE 0.3159</span></li>
@@ -112,5 +290,6 @@ import '../styles/site.css';
   </div>
 </footer>
 
+<script src="../scripts/diagram.js"></script>
 </body>
 </html>
