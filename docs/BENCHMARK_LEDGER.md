@@ -90,3 +90,18 @@ transfers to Indonesian receipts, new layouts and currency formats, zero-shot, w
 0.017 — better calibrated than its own internal benchmark. Second pillar of the
 domain-adaptation paper claim: real-domain rows unlock a domain AND the result generalizes.
 Fine-tune (v5a recipe, ~6 min GPU) queued for the next user-granted window.
+
+## FindIt (ICDAR-2023) — forgery claim verification, zero-shot (2026-11-28, commit 1c1739b)
+
+| slice | acc | AUC | ECE | notes |
+|---|---|---|---|---|
+| **CLEAN headline** (81 receipts = FindIt-test ∩ official SROIE-testpool, 486 rows) | **0.9486** | **0.9856** | 0.0339 | true_clean 0.962, false-reject 0.955 — verification transfers |
+| CLEAN true_forged (n=8) | 0.3750 | — | 0.537 | zero-shot does NOT spot replaced fields |
+| CLEAN detection (min-P(Yes), receipt-level) | AUC 0.711 | — | — | τ=0.5: 4/8 caught, 8/66 clean FP |
+| LEAKY (137 trainval-matched — v5a adaptation data, labeled, NOT headline) | — | — | — | true_forged acc **0.1818**: the model answers Yes from memorized gold, overriding the forged image — memorization-over-reading, measured |
+
+Verdict: **PARTIALLY ALIVE** (pre-registered bar AUC > 0.60 passed at 0.711). Claim
+verification transfers zero-shot; tampering *detection* needs the fine-tune. Next:
+specialist-branch fine-tune on FindIt-train gold-matched receipts (354; 31 forged
+claimable) — disclosure obligations in the plan gate; the SROIE champion is never
+re-claimed after FindIt training.

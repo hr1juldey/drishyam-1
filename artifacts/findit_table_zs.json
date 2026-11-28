@@ -1,0 +1,146 @@
+{
+  "benchmark": "FindIt (ICDAR 2023) test \u2014 forgery claim verification, zero-shot",
+  "ckpt": "runs/g2-row-sft-v5a/best.pt",
+  "trained_on_findit": false,
+  "seed": 2026,
+  "rows_digest_sha256_16": "1c3718cc026e1866",
+  "n_receipts": 218,
+  "n_clean_testpool": 81,
+  "n_leaky_trainval": 137,
+  "headline_note": "HEADLINE = testpool slice only (v5a never trained on these gold values). The trainval-matched slice is v5a ADAPTATION data \u2014 its metrics are reported as LEAKY and excluded from every headline number.",
+  "n_rows": 1308,
+  "rows_by_type": {
+    "true_clean": 635,
+    "false": 654,
+    "true_forged": 19
+  },
+  "metrics_overall_clean": {
+    "n": 486,
+    "n_true": 0,
+    "n_false": 243,
+    "acc": 0.948559670781893,
+    "acc_true": NaN,
+    "acc_false": 0.9547325102880658,
+    "auc_p_yes": 0.9855895566669493,
+    "ece15": 0.033852973715268096
+  },
+  "metrics_overall_all": {
+    "n": 1308,
+    "n_true": 0,
+    "n_false": 654,
+    "acc": 0.9457186544342507,
+    "acc_true": NaN,
+    "acc_false": 0.9587155963302753,
+    "auc_p_yes": 0.9777561980086813,
+    "ece15": 0.036753865967103096
+  },
+  "metrics_true_clean_clean": {
+    "n": 235,
+    "n_true": 0,
+    "n_false": 0,
+    "acc": 0.9617021276595744,
+    "acc_true": NaN,
+    "acc_false": NaN,
+    "auc_p_yes": NaN,
+    "ece15": 0.028089200182163997
+  },
+  "metrics_true_clean_leaky": {
+    "n": 400,
+    "n_true": 0,
+    "n_false": 0,
+    "acc": 0.9475,
+    "acc_true": NaN,
+    "acc_false": NaN,
+    "auc_p_yes": NaN,
+    "ece15": 0.03982805669307708
+  },
+  "metrics_true_forged_clean": {
+    "n": 8,
+    "n_true": 0,
+    "n_false": 0,
+    "acc": 0.375,
+    "acc_true": NaN,
+    "acc_false": NaN,
+    "auc_p_yes": NaN,
+    "ece15": 0.5368128716945648
+  },
+  "metrics_true_forged_leaky": {
+    "n": 11,
+    "n_true": 0,
+    "n_false": 0,
+    "acc": 0.18181818181818182,
+    "acc_true": NaN,
+    "acc_false": NaN,
+    "auc_p_yes": NaN,
+    "ece15": 0.7852645787325773
+  },
+  "metrics_false_clean": {
+    "n": 243,
+    "n_true": 0,
+    "n_false": 243,
+    "acc": 0.9547325102880658,
+    "acc_true": NaN,
+    "acc_false": 0.9547325102880658,
+    "auc_p_yes": NaN,
+    "ece15": 0.02625096923529857
+  },
+  "metrics_false_leaky": {
+    "n": 411,
+    "n_true": 0,
+    "n_false": 411,
+    "acc": 0.9610705596107056,
+    "acc_true": NaN,
+    "acc_false": 0.9610705596107056,
+    "auc_p_yes": NaN,
+    "ece15": 0.028896184733314227
+  },
+  "detection": {
+    "score": "min P(Yes) over TRUE claims",
+    "auc": 0.7111111111111111,
+    "tau_sweep": {
+      "0.2": {
+        "detectable_caught": 2,
+        "detectable_total": 8,
+        "missed": 6,
+        "clean_flagged": 5,
+        "n_clean": 66
+      },
+      "0.3": {
+        "detectable_caught": 3,
+        "detectable_total": 8,
+        "missed": 5,
+        "clean_flagged": 6,
+        "n_clean": 66
+      },
+      "0.4": {
+        "detectable_caught": 3,
+        "detectable_total": 8,
+        "missed": 5,
+        "clean_flagged": 8,
+        "n_clean": 66
+      },
+      "0.5": {
+        "detectable_caught": 4,
+        "detectable_total": 8,
+        "missed": 4,
+        "clean_flagged": 8,
+        "n_clean": 66
+      },
+      "0.6": {
+        "detectable_caught": 5,
+        "detectable_total": 8,
+        "missed": 3,
+        "clean_flagged": 10,
+        "n_clean": 66
+      },
+      "0.7": {
+        "detectable_caught": 5,
+        "detectable_total": 8,
+        "missed": 3,
+        "clean_flagged": 10,
+        "n_clean": 66
+      }
+    },
+    "note": "clean receipts flagging = false positives; detectable = forged with a real modification on a claimable field"
+  }
+}
