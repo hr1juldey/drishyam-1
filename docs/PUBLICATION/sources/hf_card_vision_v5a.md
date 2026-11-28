@@ -115,6 +115,13 @@ SROIE deployment side is already calibrated (ECE 0.020).
 
 ## Also measured (context, honest)
 
+- **CORD v2 test, zero-shot (2026-11-28)**: acc 94.55 / AUC 0.9801 / ECE 0.0168 on 440
+  rows across 100 Indonesian receipts — ZERO CORD training. The verification head
+  transfers cross-country/layout/currency (ledger row 7, digest `71459e885db3c88e`).
+- **FindIt / ICDAR-2023 forgery claims, zero-shot (2026-11-28)**: claim verification
+  transfers (FALSE-claim rejection ~96%), but forgery *detection* is weak zero-shot
+  (detection AUC 0.711, n=8 claimable-forged rows) — the receipt-specialist fine-tune
+  is the lever (specialist branch; see benchmark ledger for the disclosure).
 - **JevBench text head** (`riju279/drishyam-text-decision-270m`, initialized from v2):
   39.8 on JevBench public-231 (2026-11-26) — recorded last place, kept for the ladder.
 - **ImajevBench** photo-domain: 34.1% (2026-11-26) — closed as out of scope with
