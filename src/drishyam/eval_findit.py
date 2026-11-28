@@ -98,15 +98,35 @@ def load_findit_test() -> list[dict]:
 
 
 def sroie_gold() -> tuple[dict[str, dict], dict[str, str]]:
-    """receipt key -> {field: gold}; plus a key->source map ('trainval'|'testpool')."""
+    """receipt key -> {field: gold}; plus a key->source map ('trainval'|'testpool').
+
+    The SROIE-trainval adaptation labels are QA-schema rows (NO claim_type field):
+    polarity is the row_id suffix, and the original gold value is embedded in the
+    question text ('Does the {field} on this receipt read "{value}"?'). TRUE rows
+    carry the gold-verbatim claim — extract it; FALSE rows carry the perturbation
+    and are skipped. Val labels carry the other 100 adaptation receipts.
+    """
+    import re
+
     gold: dict[str, dict] = {}
     src: dict[str, str] = {}
-    train_p = ROOT / "artifacts" / "gate2_labels_sroie_train.jsonl"
-    for line in open(train_p):
-        row = json.loads(line)
-        if row.get("claim_type") == "true":  # TRUE rows: claimed == original gold
-            key = row["row_id"].split(":")[0]
-            gold.setdefault(key, {})[row["field"]] = row["claimed"]
+    pat = re.compile(r'read "(.*)"\? Answer No or Yes\.?$')
+    for name in ("artifacts/gate2_labels_sroie_train.jsonl",
+                 "artifacts/gate2_labels_sroie_val.jsonl"):
+        p = ROOT / name
+        if not p.exists():
+            continue
+        for line in open(p):
+            row = json.loads(line)
+            rid = row.get("row_id", "")
+            parts = rid.split(":")
+            if len(parts) != 3 or parts[2] != "true":
+                continue
+            key, field = parts[0], parts[1]
+            m = pat.search(row.get("questions", [{}])[0].get("text", ""))
+            if not m:
+                continue
+            gold.setdefault(key, {})[field] = m.group(1)
             src[key] = "trainval"
     from drishyam.eval_sroie import load_official_test
     for r in load_official_test():
@@ -130,12 +150,14 @@ def build_rows(receipts: list[dict], seed: int = SEED) -> list[dict]:
             ctype = "true_forged" if field in r["modified_fields"] else "true_clean"
             rows.append({"row_id": f"{r['key']}:{field}:true", "receipt_key": r["key"],
                          "field": field, "claim_type": ctype, "claimed": g,
-                         "gold": g, "answer": true_answer})
+                         "gold": g, "answer": true_answer,
+                         "gold_source": r.get("gold_source", "?")})
             pool = [v for v in false_claim_pool(receipts, field) if v != g]
             wrong = random.Random(f"{seed}:{r['key']}:{field}").choice(pool)
             rows.append({"row_id": f"{r['key']}:{field}:false", "receipt_key": r["key"],
                          "field": field, "claim_type": "false", "claimed": wrong,
-                         "gold": g, "answer": "No"})
+                         "gold": g, "answer": "No",
+                         "gold_source": r.get("gold_source", "?")})
     return rows
 
 
@@ -166,8 +188,11 @@ def main() -> None:
             matched.append(r)
         else:
             unmatched += 1
-    print(f"gold join: matched={len(matched)} (trainval={in_trainval}, "
-          f"testpool={len(matched) - in_trainval}), unmatched/skipped={unmatched}", flush=True)
+    clean = [r for r in matched if r["gold_source"] == "testpool"]
+    leaky = [r for r in matched if r["gold_source"] == "trainval"]
+    print(f"gold join: matched={len(matched)} (testpool CLEAN={len(clean)}, "
+          f"trainval LEAKY={len(leaky)} — v5a trained on these gold values), "
+          f"unmatched/skipped={unmatched}", flush=True)
     if a.limit:
         matched = matched[: a.limit]
     rows = build_rows(matched, a.seed)
@@ -192,57 +217,79 @@ def main() -> None:
     print(f"embedded {len(page_embs)} receipts in {time.time() - t0:.1f}s", flush=True)
     probs = predict_rows(model, tok, rows, page_embs, fixed_len, a.device)
 
-    def block(sub_rows, sub_probs):
+    def block(sub_rows, sub_probs, source=None):
+        if source is not None:
+            keep = [i for i, r in enumerate(sub_rows) if r["gold_source"] == source]
+            sub_rows = [sub_rows[i] for i in keep]
+            sub_probs = [sub_probs[i] for i in keep]
         return metric_block(sub_rows, sub_probs)
 
     table = {
         "benchmark": "FindIt (ICDAR 2023) test — forgery claim verification, zero-shot",
         "ckpt": a.ckpt, "trained_on_findit": False, "seed": a.seed,
         "rows_digest_sha256_16": digest,
-        "n_receipts": len(matched), "n_matched_trainval": in_trainval,
+        "n_receipts": len(matched), "n_clean_testpool": len(clean),
+        "n_leaky_trainval": len(leaky),
+        "headline_note": "HEADLINE = testpool slice only (v5a never trained on these "
+                         "gold values). The trainval-matched slice is v5a ADAPTATION "
+                         "data — its metrics are reported as LEAKY and excluded from "
+                         "every headline number.",
         "n_rows": len(rows), "rows_by_type": by_type,
-        "metrics_overall": block(rows, probs),
+        "metrics_overall_clean": block(rows, probs, source="testpool"),
+        "metrics_overall_all": block(rows, probs),
     }
     for ctype in ("true_clean", "true_forged", "false"):
-        idx = [i for i, r in enumerate(rows) if r["claim_type"] == ctype]
+        idx = [i for i, r in enumerate(rows)
+               if r["claim_type"] == ctype and r["gold_source"] == "testpool"]
         if idx:
-            table[f"metrics_{ctype}"] = block([rows[i] for i in idx], [probs[i] for i in idx])
+            table[f"metrics_{ctype}_clean"] = block([rows[i] for i in idx],
+                                                    [probs[i] for i in idx])
+        idx_l = [i for i, r in enumerate(rows)
+                 if r["claim_type"] == ctype and r["gold_source"] == "trainval"]
+        if idx_l:
+            table[f"metrics_{ctype}_leaky"] = block([rows[i] for i in idx_l],
+                                                    [probs[i] for i in idx_l])
 
-    # receipt-level forged detection: score = min P(Yes) over TRUE claims
+    # receipt-level forged detection: score = min P(Yes) over TRUE claims — CLEAN slice
     p_yes = {r["row_id"]: float(p[1]) for r, p in zip(rows, probs, strict=False)}
-    det_scores, det_labels = [], []
+    clean_keys = {r["key"] for r in clean}
+    det_scores, det_labels, det_keys = [], [], []
     for r in matched:
+        if r["key"] not in clean_keys:
+            continue
         t_claims = [p_yes[f"{r['key']}:{f}:true"] for f in FIELDS
                     if f"{r['key']}:{f}:true" in p_yes]
         if not t_claims:
             continue
         det_scores.append(min(t_claims))
         det_labels.append(1 if r["forged"] else 0)
+        det_keys.append(r["key"])
     auc_det = binary_auc([-s for s in det_scores],  # higher = more forged
                          np.asarray(det_labels) == 1)
-    clean = [s for s, l in zip(det_scores, det_labels) if l == 0]
-    det_forged = {(r["key"], r["forged"], bool(r["modified_fields"]))
-                  for r in matched}
-    detectable = {k for k, f, m in det_forged if f and m}
+    clean_scores = [s for s, l in zip(det_scores, det_labels) if l == 0]
+    detectable = {r["key"] for r in matched
+                  if r["forged"] and r["modified_fields"] and r["key"] in clean_keys}
     sweep = {}
+    n_clean = len(clean_scores)
     for tau in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7):
-        flagged = {r["key"] for r in matched
-                   if min(p_yes[f"{r['key']}:{f}:true"] for f in FIELDS
-                          if f"{r['key']}:{f}:true" in p_yes) < tau}
+        flagged = {k for k, s in zip(det_keys, det_scores) if s < tau}
         tp = len(flagged & detectable)
         fn = len(detectable) - tp
-        n_clean_flagged = sum(1 for r in matched if not r["forged"] and r["key"] in flagged)
+        n_clean_flagged = sum(1 for k, s in zip(det_keys, det_scores)
+                              if s < tau and k not in detectable)
         sweep[str(tau)] = {"detectable_caught": tp, "detectable_total": len(detectable),
                            "missed": fn, "clean_flagged": n_clean_flagged,
-                           "n_clean": sum(1 for r in matched if not r["forged"])}
+                           "n_clean": n_clean}
     table["detection"] = {"score": "min P(Yes) over TRUE claims", "auc": auc_det,
                           "tau_sweep": sweep,
                           "note": "clean receipts flagging = false positives; detectable = "
                                   "forged with a real modification on a claimable field"}
     (ROOT / a.out).write_text(json.dumps(table, indent=2, default=str))
     print(json.dumps({k: table.get(k) for k in
-                      ("metrics_overall", "metrics_true_clean", "metrics_true_forged",
-                       "metrics_false", "detection")}, indent=1, default=str), flush=True)
+                      ("metrics_overall_clean", "metrics_true_clean_clean",
+                       "metrics_true_forged_clean", "metrics_false_clean",
+                       "metrics_true_forged_leaky", "detection")}, indent=1,
+                     default=str), flush=True)
     print(f"WROTE {a.out}", flush=True)
 
     try:
@@ -253,8 +300,8 @@ def main() -> None:
             mlflow.log_params({"ckpt": a.ckpt, "seed": a.seed, "n_rows": len(rows),
                                "device": a.device, "digest": digest,
                                "matched_trainval": in_trainval})
-            for name, blk in [("overall", table["metrics_overall"])] + [
-                    (c, table.get(f"metrics_{c}")) for c in
+            for name, blk in [("overall_clean", table["metrics_overall_clean"])] + [
+                    (c, table.get(f"metrics_{c}_clean")) for c in
                     ("true_clean", "true_forged", "false")]:
                 if isinstance(blk, dict):
                     for k, v in blk.items():
