@@ -55,18 +55,29 @@ function applyFont(){
 function layout(){
   const bw=stagebox.clientWidth,bh=stagebox.clientHeight;
   if(bw<=0||bh<=0)return;
-  /* full-bleed stage: the band spans the page edge-to-edge like every other section */
-  stage.style.width=bw+'px';stage.style.height=bh+'px';
+  /* full-bleed within the page grid: the stage spans the same justified edges
+     as the hero/bands (stagebox padding is the shared --page-pad).
+     Stage size is CSS (width/height:100% of the padded box) — JS only measures. */
   const iw=stage.clientWidth,ih=stage.clientHeight;
+  const compact=iw<760;
+  stage.classList.toggle('compact',compact);
   baseF=clamp(iw/80,11.5,15);applyFont();
-  const cardW=narr.offsetWidth;
-  const left=Math.round(Math.max(.26*iw,16+cardW+24));
-  const SCR=76;
-  L={w:iw,h:ih,left,cw:iw-left,ch:ih-SCR};
-  canvas.style.left=left+'px';canvas.style.width=L.cw+'px';canvas.style.height=L.ch+'px';
-  fallback.style.left=left+'px';fallback.style.height=L.ch+'px';
-  scrub.style.left=left+'px';
-  if(scene3d)scene3d.resize(L.cw,L.ch);
+  if(compact){
+    /* scene fills the stage; narration is a bottom sheet over it */
+    canvas.style.left='0px';canvas.style.width=iw+'px';canvas.style.height=ih+'px';
+    fallback.style.left='0px';fallback.style.height=ih+'px';
+    scrub.style.left='12px';
+    L={w:iw,h:ih,left:0,cw:iw,ch:ih};
+  }else{
+    const cardW=narr.offsetWidth;
+    const left=Math.round(Math.max(.26*iw,16+cardW+24));
+    const SCR=76;
+    L={w:iw,h:ih,left,cw:iw-left,ch:ih-SCR};
+    canvas.style.left=left+'px';canvas.style.width=L.cw+'px';canvas.style.height=L.ch+'px';
+    fallback.style.left=left+'px';fallback.style.height=L.ch+'px';
+    scrub.style.left=left+'px';
+  }
+  if(scene3d){scene3d.setCompact(compact);scene3d.resize(L.cw,L.ch)}
 }
 new ResizeObserver(()=>layout()).observe(stagebox);
 addEventListener('resize',layout);
@@ -373,10 +384,13 @@ async function boot3d(){
 
   /* ---------- update ---------- */
   const tmpT=new THREE.Vector3(),tmpV=new THREE.Vector3();
+  let cShift=0;
+  function setCompact(v){cShift=v?1.35:0}
   function update(P,time,rm){
     /* camera: one continuous monotone path, smoothstep within each segment */
     const seg=Math.min(4,Math.floor(P)),t=P-seg,u=(seg+t*t*(3-2*t))/5;
     posCurve.getPoint(u,camera.position);tgtCurve.getPoint(u,tmpT);
+    if(cShift){camera.position.y+=cShift;tmpT.y+=cShift}
     if(!rm){camera.position.x+=Math.sin(time*.07)*.05;camera.position.y+=Math.sin(time*.05)*.03}
     camera.lookAt(tmpT);
 
@@ -457,7 +471,7 @@ async function boot3d(){
   function resize(w,h){
     renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();buildPath();
   }
-  scene3d={update,resize};
+  scene3d={update,resize,setCompact};
   if(L.cw>0)resize(L.cw,L.ch);
 }
 
