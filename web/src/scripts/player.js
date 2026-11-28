@@ -27,10 +27,8 @@ const LABELS=['LOOK','CACHE','ASK','SCORE','CALIBRATE','VERDICT'];
 /* ============================ DOM ============================ */
 const wrap=$('player'),stage=$('stage'),stagebox=$('stagebox'),dimEl=$('dim'),narr=$('narr'),canvas=$('gl'),scrub=$('scrub'),fallback=$('fallback');
 const nWrap=$('nbodyWrap'),nKick=$('nKick'),nClaim=$('nClaim'),nBody=$('nBody'),nFoot=$('nFoot'),countEl=$('count');
-const prevB=$('prev'),nextB=$('next'),playB=$('play'),hit=$('hit'),fill=$('fill'),arChip=$('arChip');
+const prevB=$('prev'),nextB=$('next'),playB=$('play'),hit=$('hit'),fill=$('fill');
 
-let AR='16:9';
-try{AR=localStorage.getItem('drishyam-stage-ar')==='4:3'?'4:3':'16:9'}catch(e){}
 let L={w:0,h:0,left:0,cw:0,ch:0};
 let scene3d=null;
 let baseF=14;
@@ -55,11 +53,10 @@ function applyFont(){
   for(let i=0;i<10&&narr.scrollHeight>narr.clientHeight+1&&f>10;i++){f-=.5;narr.style.setProperty('--f',f+'px')}
 }
 function layout(){
-  const bw=stagebox.clientWidth-48,bh=stagebox.clientHeight;
+  const bw=stagebox.clientWidth,bh=stagebox.clientHeight;
   if(bw<=0||bh<=0)return;
-  const ar=AR==='4:3'?4/3:16/9;
-  const w=Math.floor(Math.min(bw,bh*ar)),h=Math.floor(Math.min(bh,bw/ar));
-  stage.style.width=w+'px';stage.style.height=h+'px';
+  /* full-bleed stage: the band spans the page edge-to-edge like every other section */
+  stage.style.width=bw+'px';stage.style.height=bh+'px';
   const iw=stage.clientWidth,ih=stage.clientHeight;
   baseF=clamp(iw/80,11.5,15);applyFont();
   const cardW=narr.offsetWidth;
@@ -69,10 +66,8 @@ function layout(){
   canvas.style.left=left+'px';canvas.style.width=L.cw+'px';canvas.style.height=L.ch+'px';
   fallback.style.left=left+'px';fallback.style.height=L.ch+'px';
   scrub.style.left=left+'px';
-  arChip.textContent=AR+' · stage';
   if(scene3d)scene3d.resize(L.cw,L.ch);
 }
-arChip.addEventListener('click',()=>{AR=AR==='16:9'?'4:3':'16:9';try{localStorage.setItem('drishyam-stage-ar',AR)}catch(e){}arChip.blur();layout()});
 new ResizeObserver(()=>layout()).observe(stagebox);
 addEventListener('resize',layout);
 
@@ -174,7 +169,7 @@ function frame(now){
   const rm=reduced();
   const mount=rm?(entry>.5&&exit<.5?1:0):entry*(1-exit);
   stage.style.opacity=mount.toFixed(3);
-  stage.style.transform=rm?'none':'translateY('+((1-entry)*48).toFixed(1)+'px) scale('+(.97+.03*entry).toFixed(4)+')';
+  stage.style.transform=rm?'none':'translateY('+((1-entry)*40).toFixed(1)+'px)';
   stage.classList.toggle('off',mount<.05);
   dimEl.style.opacity=(rm?(mount>0?.06:0):.07*entry*(1-exit)).toFixed(3);
   if(!vis)return;
@@ -469,3 +464,77 @@ async function boot3d(){
 layout();
 setChapter(0);
 boot3d().catch(()=>{fallback.style.display='flex'});
+
+/* ============================ hero schematic (2D, Manim-style) ============================ */
+(function(){
+  const cv=$('heroCv'); if(!cv) return;
+  const g=cv.getContext('2d'); if(!g) return;
+  const DPR=Math.min(devicePixelRatio||1,2);
+  const hash=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+  const LIT=Array.from({length:256},(_,i)=>hash(i+3));
+  let W=0,H=0;
+  function size(){
+    const w=cv.clientWidth||560,h=Math.round(w*.8);
+    cv.style.height=h+'px';
+    cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);
+    W=w;H=h;
+  }
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  function receipt(c,x,y,w,h,dev){
+    rr(c,x,y,w,h,10);c.fillStyle='#f7f4ea';c.fill();c.lineWidth=1.5;c.strokeStyle='#e4dfcd';c.stroke();
+    const rows=[[.10,'h','GOLDEN MERCHANT'],[.20,'m','2017-04-08 · 13:22'],[.27,'m','THAMBIPILLOO 5'],[.36,'d',''],[.44,'b','IMPORTED BEER        7.80'],[.54,'b','TONIC WATER          1.95'],[.63,'d',''],[.72,'h','TOTAL  1,005.11'],[.85,'m','GST INCLUDED']];
+    const undeveloped='#b9b3a0',muted='#5e5d59';
+    rows.forEach(([fy,kind,txt])=>{
+      const ty=y+fy*h, lit=fy<=dev;
+      c.strokeStyle=c.fillStyle=lit?(kind==='m'?muted:'#141413'):undeveloped;
+      if(kind==='d'){c.setLineDash([4,3]);c.lineWidth=1;c.beginPath();c.moveTo(x+10,ty);c.lineTo(x+w-10,ty);c.stroke();c.setLineDash([]);return}
+      c.font=(kind==='h'||kind==='b'?'700 ':'500 ')+Math.max(9,Math.round(w*.034))+'px "JetBrains Mono",monospace';
+      c.fillText(txt,x+12,ty);
+    });
+  }
+  function draw(now){
+    const rm=reduced();
+    const cyc=(now/1000)%5.2;
+    const dev=rm?1.2:Math.min(1.2,cyc/2.2*1.2);           /* develop over 2.2s, hold, fade, repeat */
+    const scanF=rm?-1:(cyc<2.4?cyc/2.4:1);
+    g.setTransform(DPR,0,0,DPR,0,0);
+    g.clearRect(0,0,W,H);
+    const m=Math.max(14,Math.round(W*.03));
+    /* receipt (left) */
+    const rw=Math.round(W*.40),rx=m,ry=m+Math.round(H*.05),rh=Math.round(H*.72);
+    receipt(g,rx,ry,rw,rh,dev);
+    if(scanF>=0&&scanF<1){
+      const sy=ry+scanF*rh;
+      g.fillStyle='rgba(124,92,214,.12)';g.fillRect(rx,sy-8,rw,16);
+      g.fillStyle='#7c5cd6';g.fillRect(rx,sy-1,rw,2);
+    }
+    /* arrow */
+    const ax=rx+rw+Math.round(m*.7),ay=ry+Math.round(rh*.45),aw=Math.max(18,Math.round(W*.05));
+    g.strokeStyle='#87867f';g.lineWidth=1.5;
+    g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+aw,ay);g.stroke();
+    g.beginPath();g.moveTo(ax+aw,ay);g.lineTo(ax+aw-6,ay-4);g.lineTo(ax+aw-6,ay+4);g.closePath();g.fillStyle='#87867f';g.fill();
+    /* cache grid (right, 16x16 = 256 vectors) */
+    const gw=W-ax-aw-m, cell=Math.max(4,Math.floor(Math.min(gw/16,(rh*.78)/16))-2);
+    const gx=ax+aw+Math.round((gw-16*cell)/2),gy=ry+Math.round((rh-16*cell)/2);
+    for(let i=0;i<256;i++){
+      const cxi=i%16,cyi=(i/16)|0;
+      const th=.15+LIT[i]*.85;
+      const a=clamp((dev-th)/.25,0,1);
+      g.fillStyle=a>0?'rgba(124,92,214,'+(0.22+.78*a).toFixed(2)+')':'#e8e6dc';
+      g.fillRect(gx+cxi*cell,gy+cyi*cell,cell-2,cell-2);
+    }
+    /* captions */
+    g.fillStyle='#5e5d59';g.font='500 '+Math.max(9,Math.round(W*.023))+'px "JetBrains Mono",monospace';
+    g.fillText('RECEIPT · 896×896 · ONE PASS',rx,ry+rh+m+6);
+    g.fillText('CACHE · 256 VECTORS',gx,gy+16*cell+m+6);
+  }
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(cv.clientWidth===0)return;
+    if(cv.clientWidth!==W)size();
+    draw(now);
+  }
+  new ResizeObserver(()=>size()).observe(cv);
+  size();
+  requestAnimationFrame(frame);
+})();
