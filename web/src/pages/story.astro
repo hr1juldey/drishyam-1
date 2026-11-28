@@ -1,0 +1,116 @@
+---
+// Drishyam — /story: the training saga, from the record only.
+import '../styles/site.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Story — Drishyam</title>
+  <meta name="description" content="The training saga of Drishyam: from a coin-flip exam to a calibrated receipt decision model — with every failure kept on the record.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <div class="tn-in">
+    <a class="tn-brand" href="/">DRISHYAM</a>
+    <div class="tn-links">
+      <a href="/">Walkthrough</a>
+      <a href="/story/" aria-current="page">Story</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://hr1juldey.vercel.app" target="_blank" rel="noopener">Portfolio ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="pagehead grain">
+  <p class="kick">The training saga</p>
+  <h1>From coin flip to calibrated instrument — <em>every failure kept on the record.</em></h1>
+  <p class="sub">Three versions, one honest ledger. Nothing here is a highlight reel: the runs that scored at chance and the “cure” that taught the model to lie are published next to the champion, with the same measurement discipline.</p>
+</header>
+
+<section class="saga grain">
+  <div class="saga-in">
+
+    <article class="sag">
+      <p class="kick">01</p>
+      <h3>The exam was broken</h3>
+      <p>The first working model, <b>v2</b>, scored <b>51.25%</b> — a coin flip on a true/false exam. Before touching the learner again, the exam itself was audited: the way receipts were being turned into verifiable claims was producing questions a model could not be expected to answer honestly. A chance-level score is not always a weak model; sometimes it is a broken test — and this time it was both. The failed run stays in the ledger.</p>
+    </article>
+
+    <article class="sag">
+      <p class="kick">02</p>
+      <h3>Balance taught it to lie</h3>
+      <p>The class-balancing “cure” produced <b>v4</b> at <b>49.91%</b> — worse than the coin flip, and more instructive. Balanced training had taught the model to answer <b>“No”</b> to almost everything. On a skewed set that looks like a sensible prior; measured properly it is miscalibration wearing an honest face. Reliability diagrams and expected calibration error exposed what accuracy alone would have hidden: <b>ECE 0.3159</b>, the worst of the three runs.</p>
+    </article>
+
+    <article class="sag">
+      <p class="kick">03</p>
+      <h3>Six minutes of real paper</h3>
+      <p><b>v5-A</b> was trained on <b>3,150 real receipt rows</b> for <b>six minutes on one RTX 3060</b> — a 270M-parameter model, no bigger hardware, no tricks hidden in the pipeline. Measured on <b>2,166 claims over the official SROIE test pool</b> (361 public receipts, 3 fields each, true and false variants): accuracy <b>95.89%</b>, <b>AUC 0.9878</b>, <b>ECE 0.0203</b> on a 15-bin reliability curve. Reading many questions per receipt is <b>3.81× faster</b> than re-encoding, because the model looks once and caches 256 vectors. Ask the same question twice in different words and the answers agree exactly — cross-question delta <b>0.0000</b>.</p>
+    </article>
+
+    <article class="sag">
+      <p class="kick">04</p>
+      <h3>What it still cannot do</h3>
+      <p>Published with the good news, not buried under it. On <b>JevBench text</b> the model scores <b>39.8</b> — <b>last of 9</b> systems on that board; no cross-board victory is claimed anywhere on this site. The gap to <b>unseen receipt families</b> is real and still open. And the internal calibration exercise measured <b>ECE 0.1106</b> before the per-head temperature refit — the refit was attempted and then deliberately deferred, so that number stands as the honest internal reading until the refit is done properly.</p>
+    </article>
+
+    <article class="sag">
+      <p class="kick">05</p>
+      <h3>The exam we publish</h3>
+      <p>The benchmark is <b>rows, not images</b>: protocol v1 fixes <b>361 public SROIE receipts × 3 fields × {true, false} = 2,166 rows</b>, seed <b>2026</b>, rows digest <b>373d16ee6fab6c2d</b> — anyone can re-run the exact exam. Each row carries the receipt text, the claim, the expected verdict, and the model’s probability, so calibration can be recomputed, not trusted. The dataset, the scorer, and the per-version predictions are public.</p>
+      <ul class="score">
+        <li><span class="sv">v2</span><span class="sd">first working model · broken exam</span><span class="sn">51.25%</span><span class="sm">AUC 0.5156</span><span class="sm">ECE 0.252</span></li>
+        <li><span class="sv">v4</span><span class="sd">balance “cure” · always “No”</span><span class="sn">49.91%</span><span class="sm">AUC 0.5166</span><span class="sm">ECE 0.3159</span></li>
+        <li class="champ"><span class="sv">v5-A</span><span class="sd">champion · calibrated</span><span class="sn">95.89%</span><span class="sm">AUC 0.9878</span><span class="sm">ECE 0.0203</span></li>
+      </ul>
+      <p style="margin-top:16px"><span class="mono">protocol v1 · 2,166 rows · digest 373d16ee6fab6c2d · huggingface.co/datasets/riju279/sroie-verification-v1</span></p>
+    </article>
+
+    <a class="cta" href="/">Walk through the computation →</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="ft-in">
+    <div class="ft-brand">
+      <p class="kick">Drishyam — look once, decide many</p>
+      <p class="ft-tag">A 270M-parameter receipt decision model, measured at every step — including the steps that failed.</p>
+      <p class="ft-by">From Hrijul — formerly R&amp;D, Ashva</p>
+    </div>
+    <div class="ft-cols">
+      <div>
+        <p class="ft-h">Site</p>
+        <a href="/">Walkthrough</a>
+        <a href="/story/">Story</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <div>
+        <p class="ft-h">Elsewhere</p>
+        <a href="https://hr1juldey.vercel.app" target="_blank" rel="noopener">Portfolio ↗</a>
+        <a href="https://histogate.vercel.app" target="_blank" rel="noopener">HistoGate ↗</a>
+        <a href="https://github.com/hr1juldey" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/dey-h-ml972" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div>
+        <p class="ft-h">Model &amp; data</p>
+        <a href="https://huggingface.co/riju279/drishyam-vision-decision-270m" target="_blank" rel="noopener">HF · vision-decision-270m ↗</a>
+        <a href="https://huggingface.co/datasets/riju279/sroie-verification-v1" target="_blank" rel="noopener">HF · verification benchmark ↗</a>
+        <a href="https://github.com/hr1juldey/drishyam-1" target="_blank" rel="noopener">Source repo ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="ft-base">
+    <span>receipt images: ICDAR SROIE, CC-BY-4.0 (jsdnrs/ICDAR2019-SROIE) · numbers: benchmark ledger</span>
+    <span>no leaderboard claims · wrong answers stay published</span>
+  </div>
+</footer>
+
+</body>
+</html>
