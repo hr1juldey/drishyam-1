@@ -1,0 +1,93 @@
+{
+  "benchmark": "FindIt (ICDAR 2023) test \u2014 forgery claim verification, zero-shot",
+  "ckpt": "runs/g2-row-sft-v5a/best.pt",
+  "trained_on_findit": false,
+  "seed": 2026,
+  "rows_digest_sha256_16": "2dda85319021c9cd",
+  "n_receipts": 6,
+  "n_matched_trainval": 0,
+  "n_rows": 36,
+  "rows_by_type": {
+    "true_clean": 18,
+    "false": 18
+  },
+  "metrics_overall": {
+    "n": 36,
+    "n_true": 0,
+    "n_false": 18,
+    "acc": 0.9166666666666666,
+    "acc_true": NaN,
+    "acc_false": 1.0,
+    "auc_p_yes": 0.9938271604938271,
+    "ece15": 0.05830031633377076
+  },
+  "metrics_true_clean": {
+    "n": 18,
+    "n_true": 0,
+    "n_false": 0,
+    "acc": 0.8333333333333334,
+    "acc_true": NaN,
+    "acc_false": NaN,
+    "auc_p_yes": NaN,
+    "ece15": 0.12469303607940674
+  },
+  "metrics_false": {
+    "n": 18,
+    "n_true": 0,
+    "n_false": 18,
+    "acc": 1.0,
+    "acc_true": NaN,
+    "acc_false": 1.0,
+    "auc_p_yes": NaN,
+    "ece15": 0.008092164993286133
+  },
+  "detection": {
+    "score": "min P(Yes) over TRUE claims",
+    "auc": 0.2,
+    "tau_sweep": {
+      "0.2": {
+        "detectable_caught": 0,
+        "detectable_total": 0,
+        "missed": 0,
+        "clean_flagged": 2,
+        "n_clean": 5
+      },
+      "0.3": {
+        "detectable_caught": 0,
+        "detectable_total": 0,
+        "missed": 0,
+        "clean_flagged": 2,
+        "n_clean": 5
+      },
+      "0.4": {
+        "detectable_caught": 0,
+        "detectable_total": 0,
+        "missed": 0,
+        "clean_flagged": 3,
+        "n_clean": 5
+      },
+      "0.5": {
+        "detectable_caught": 0,
+        "detectable_total": 0,
+        "missed": 0,
+        "clean_flagged": 3,
+        "n_clean": 5
+      },
+      "0.6": {
+        "detectable_caught": 0,
+        "detectable_total": 0,
+        "missed": 0,
+        "clean_flagged": 3,
+        "n_clean": 5
+      },
+      "0.7": {
+        "detectable_caught": 0,
+        "detectable_total": 0,
+        "missed": 0,
+        "clean_flagged": 3,
+        "n_clean": 5
+      }
+    },
+    "note": "clean receipts flagging = false positives; detectable = forged with a real modification on a claimable field"
+  }
+}

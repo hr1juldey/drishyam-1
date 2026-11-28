@@ -1,0 +1,55 @@
+{
+  "benchmark": "CORD v2 test \u2014 receipt verification, zero-shot pathway baseline",
+  "protocol_built_at_commit": "f21dcda",
+  "ckpt": "runs/g2-row-sft-v5a/best.pt",
+  "trained_on_cord": false,
+  "seed": 2026,
+  "rows_digest_sha256_16": "119f4219f5cba46c",
+  "n_receipts": 6,
+  "n_rows": 26,
+  "fields": [
+    "total",
+    "price",
+    "subtotal"
+  ],
+  "metrics_overall": {
+    "n": 26,
+    "n_true": 13,
+    "n_false": 13,
+    "acc": 0.9615384615384616,
+    "acc_true": 1.0,
+    "acc_false": 0.9230769230769231,
+    "auc_p_yes": 1.0,
+    "ece15": 0.07262596029501696
+  },
+  "metrics_total": {
+    "n": 12,
+    "n_true": 6,
+    "n_false": 6,
+    "acc": 0.9166666666666666,
+    "acc_true": 1.0,
+    "acc_false": 0.8333333333333334,
+    "auc_p_yes": 1.0,
+    "ece15": 0.07672299444675446
+  },
+  "metrics_price": {
+    "n": 4,
+    "n_true": 2,
+    "n_false": 2,
+    "acc": 1.0,
+    "acc_true": 1.0,
+    "acc_false": 1.0,
+    "auc_p_yes": 1.0,
+    "ece15": 0.08899849653244019
+  },
+  "metrics_subtotal": {
+    "n": 10,
+    "n_true": 5,
+    "n_false": 5,
+    "acc": 1.0,
+    "acc_true": 1.0,
+    "acc_false": 1.0,
+    "auc_p_yes": 1.0,
+    "ece15": 0.061160731315612796
+  }
+}
